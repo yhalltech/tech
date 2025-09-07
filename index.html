@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechServe OS Installation</title>
+    
+    <!-- External resources -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Local styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Local scripts -->
+    <script src="app.js" defer></script>
+</head>
+<body class="bg-gray-50 min-h-screen font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fas fa-laptop-code text-2xl mr-2"></i>
+                <span class="text-xl font-bold">TechServe OS Installation</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="login-btn" class="px-3 py-1 rounded-lg bg-white text-blue-600 font-semibold hover:bg-gray-100">
+                    <i class="fas fa-user mr-1"></i>Track Order
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-6 flex items-center space-x-3">
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+            <span class="text-gray-700">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Client View (Default) -->
+        <div id="client-view">
+            <!-- Progress Indicator -->
+            <div class="flex justify-center mb-8">
+                <div class="flex items-center">
+                    <div class="flex flex-col items-center text-blue-600">
+                        <div class="rounded-full h-10 w-10 flex items-center justify-center bg-blue-600 text-white">1</div>
+                        <div class="mt-2 text-sm font-medium">Installation Type</div>
+                    </div>
+                    <div class="h-1 w-16 bg-gray-300"></div>
+                    <div class="flex flex-col items-center text-gray-500">
+                        <div class="rounded-full h-10 w-10 flex items-center justify-center bg-gray-300">2</div>
+                        <div class="mt-2 text-sm font-medium">OS Selection</div>
+                    </div>
+                    <div class="h-1 w-16 bg-gray-300"></div>
+                    <div class="flex flex-col items-center text-gray-500">
+                        <div class="rounded-full h-10 w-10 flex items-center justify-center bg-gray-300">3</div>
+                        <div class="mt-2 text-sm font-medium">Details</div>
+                    </div>
+                    <div class="h-1 w-16 bg-gray-300"></div>
+                    <div class="flex flex-col items-center text-gray-500">
+                        <div class="rounded-full h-10 w-10 flex items-center justify-center bg-gray-300">4</div>
+                        <div class="mt-2 text-sm font-medium">Summary</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Component Container -->
+            <div id="component-container" class="bg-white rounded-xl shadow-lg p-6 mb-8 slide-in">
+                <!-- Installation Type Selection -->
+                <div id="component-1" class="component">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Choose Installation Type</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="install-type bg-blue-50 border-2 border-blue-200 rounded-xl p-6 text-center card-hover cursor-pointer transition-all duration-300" data-type="full">
+                            <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-desktop text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Full Installation</h3>
+                            <p class="text-gray-600 mb-4">Install a single operating system</p>
+                            <div class="text-lg font-bold text-blue-600" id="full-installation-price">KSh 100</div>
+                            <button class="select-btn mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors">
+                                Select
+                            </button>
+                        </div>
+                        
+                        <div class="install-type bg-green-50 border-2 border-green-200 rounded-xl p-6 text-center card-hover cursor-pointer transition-all duration-300" data-type="dual">
+                            <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fas fa-sitemap text-green-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Dual Boot</h3>
+                            <p class="text-gray-600 mb-4">Install two operating systems side by side</p>
+                            <div class="text-lg font-bold text-green-600" id="dual-boot-price">KSh 150</div>
+                            <button class="select-btn mt-4 bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition-colors">
+                                Select
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button id="undo-selection-btn" class="hidden px-4 py-2 rounded-lg bg-yellow-500 text-white hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-undo mr-2"></i>Undo Selection
+                        </button>
+                        <div class="flex-1"></div>
+                        <button class="continue-btn px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" disabled>
+                            Continue<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- OS Selection -->
+                <div id="component-2" class="component hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Select Operating System</h2>
+                    
+                    <div id="os-selection-full" class="os-selection">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6" id="os-options-container">
+                            <!-- OS options will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div id="os-selection-dual" class="os-selection hidden">
+                        <h4 class="font-medium text-gray-700 mb-3">Select Two Operating Systems for Dual Boot</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div>
+                                <label class="block text-gray-700 mb-2">First Operating System</label>
+                                <select id="dual-os-1" class="w-full p-3 border rounded-lg">
+                                    <option value="">Select First OS</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-2">Second Operating System</label>
+                                <select id="dual-os-2" class="w-full p-3 border rounded-lg">
+                                    <option value="">Select Second OS</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button class="back-btn px-5 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button class="continue-btn px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" disabled>
+                            Continue<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Version Selection -->
+                <div id="component-3" class="component hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Select Version(s)</h2>
+                    
+                    <div id="version-selection-container">
+                        <!-- Version selection will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button class="back-btn px-5 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button class="continue-btn px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700" disabled>
+                            Continue<i class="fas fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Customer Details -->
+                <div id="component-4" class="component hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Customer Information</h2>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-info-circle text-blue-500 mr-2"></i>
+                            <span class="text-blue-700">Your order number: <strong id="order-number"></strong></span>
+                        </div>
+                        <p class="text-sm text-blue-700 mt-2">Please save this number to track your order status later.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" id="customer-name" class="w-full p-3 border rounded-lg" placeholder="John Doe" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Email Address *</label>
+                            <input type="email" id="customer-email" class="w-full p-3 border rounded-lg" placeholder="john@example.com" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Phone Number *</label>
+                            <input type="tel" id="customer-phone" class="w-full p-3 border rounded-lg" placeholder="0793587167" pattern="07[0-9]{8}" required>
+                            <p class="text-xs text-gray-500 mt-1">Format: 0793587167 (must start with 07)</p>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 mb-2">Address *</label>
+                            <input type="text" id="customer-address" class="w-full p-3 border rounded-lg" placeholder="Your address" required>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                        <h3 class="font-semibold text-gray-800 mb-3">Additional Services</h3>
+                        
+                        <div class="flex items-center mb-3">
+                            <input type="checkbox" id="additional-drivers" class="mr-2 h-5 w-5 text-blue-600">
+                            <label for="additional-drivers" class="text-gray-700">Install Additional Drivers (<span id="drivers-price">+KSh 30</span>)</label>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="office-suite" class="mr-2 h-5 w-5 text-blue-600">
+                            <label for="office-suite" class="text-gray-700">Install Office Suite (<span id="office-price">+KSh 50</span>)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between mt-8">
+                        <button class="back-btn px-5 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                            <i class="fas fa-arrow-left mr-2"></i>Back
+                        </button>
+                        <button id="submit-order-btn" class="continue-btn px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+                            Submit Request<i class="fas fa-check ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div id="component-5" class="component hidden">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Order Summary</h2>
+                    
+                    <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold">Service Details</h3>
+                            <span class="text-blue-600 font-bold" id="summary-total-price">Loading...</span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="text-gray-700"><span class="font-medium">Order Number:</span> <span id="summary-order-number">Loading...</span></div>
+                            <div class="text-gray-700"><span class="font-medium">Installation Type:</span> <span id="summary-type">Loading...</span></div>
+                            <div class="text-gray-700"><span class="font-medium">Operating System:</span> <span id="summary-os">Loading...</span></div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="text-gray-700"><span class="font-medium">Base Price:</span> <span id="summary-base-price">Loading...</span></div>
+                            <div id="summary-addons" class="text-gray-700">
+                                <!-- Add-ons will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-medium text-gray-700 mb-2">Customer Information:</h4>
+                            <div class="text-gray-600" id="summary-customer">
+                                <!-- Customer info will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-gray-600 mb-4">Your request has been received. We will contact you within 24 hours to confirm your appointment.</p>
+                        <button id="return-home-btn" class="px-5 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700">
+                            <i class="fas fa-home mr-2"></i>Return to Home
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pricing Information -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8 fade-in">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Pricing Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="pricing-info">
+                    <!-- Pricing will be populated from API -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login View -->
+        <div id="login-view" class="hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 max-w-md mx-auto">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Track Your Order</h2>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-700 mb-2">Email Address</label>
+                    <input type="email" id="login-email" class="w-full p-3 border rounded-lg" placeholder="john@example.com" required>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="login-phone" class="w-full p-3 border rounded-lg" placeholder="0793587167" pattern="07[0-9]{8}" required>
+                </div>
+                
+                <button id="track-order-btn" class="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700">
+                    Find My Orders
+                </button>
+                
+                <div class="text-center mt-4">
+                    <button id="back-to-home-btn" class="text-blue-600 hover:text-blue-800">Back to Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Status View -->
+        <div id="order-status-view" class="hidden">
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">Your Orders</h2>
+                
+                <div id="orders-container">
+                    <!-- Orders will be populated here -->
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button id="back-to-login" class="px-5 py-2 rounded-lg border border-gray-300 text-gray-700 hover:bg-gray-50">
+                        <i class="fas fa-arrow-left mr-2"></i>Back
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">TechServe OS Installation</h3>
+                    <p class="text-gray-400">Professional operating system installation services for Windows and Linux distributions.</p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="text-gray-400 space-y-2">
+                        <li>Full OS Installation</li>
+                        <li>Dual Boot Setup</li>
+                        <li>Driver Installation</li>
+                        <li>Office Suite Setup</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <div class="text-gray-400 space-y-2">
+                        <div><i class="fas fa-envelope mr-2"></i>support@techserve.co.ke</div>
+                        <div><i class="fas fa-phone mr-2"></i>+254 793 587 167</div>
+                        <div class="mt-4">
+                            <button id="help-btn" class="text-blue-400 hover:text-blue-300 mr-4">Help</button>
+                            <button id="terms-btn" class="text-blue-400 hover:text-blue-300 mr-4">Terms</button>
+                            <button id="about-btn" class="text-blue-400 hover:text-blue-300">About</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 TechServe OS Installation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="terms-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl shadow-lg p-6 max-w-2xl w-full mx-4 max-h-96 overflow-y-auto">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Terms of Service</h2>
+            <div class="prose max-w-none text-gray-700">
+                <p>Last updated: January 2025</p>
+                
+                <h3 class="text-xl font-semibold mt-4">1. Service Agreement</h3>
+                <p>By using our OS installation services, you agree to these terms and conditions.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">2. Service Description</h3>
+                <p>We provide professional operating system installation services including but not limited to Windows, Ubuntu, Kali Linux, and Parrot OS installations.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">3. Pricing and Payment</h3>
+                <p>Our pricing varies based on service type. All prices are in Kenyan Shillings (KSh). Payment is due upon completion of service.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">4. Data Responsibility</h3>
+                <p>While we take precautions to protect your data, we are not responsible for any data loss during the installation process. We recommend backing up your data before proceeding.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">5. Warranty</h3>
+                <p>We provide a 30-day warranty on our installation services. If you experience any issues related to the installation within this period, we will address them at no additional cost.</p>
+            </div>
+            <div class="mt-6 text-right">
+                <button id="close-terms" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="help-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl shadow-lg p-6 max-w-2xl w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Help Center</h2>
+            <div class="prose max-w-none text-gray-700">
+                <h3 class="text-xl font-semibold">How to Place an Order</h3>
+                <ol class="list-decimal list-inside">
+                    <li>Select your installation type (Full or Dual Boot)</li>
+                    <li>Choose your operating system(s)</li>
+                    <li>Select the specific version(s)</li>
+                    <li>Provide your contact information</li>
+                    <li>Review and submit your order</li>
+                </ol>
+                
+                <h3 class="text-xl font-semibold mt-4">Tracking Your Order</h3>
+                <p>After submitting your order, you can track it using your email and phone number provided during order placement.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">Common Questions</h3>
+                <p><strong>Q: How long does the installation process take?</strong><br>
+                A: Typically, a full installation takes 1-2 hours, while dual boot installations may take 2-3 hours.</p>
+                
+                <p><strong>Q: Do I need to provide the OS license?</strong><br>
+                A: For Windows installations, you need to provide a valid license. Linux distributions are generally free.</p>
+                
+                <p><strong>Q: What if I'm not satisfied with the service?</strong><br>
+                A: We offer a 30-day warranty on our installations. Contact us for assistance.</p>
+            </div>
+            <div class="mt-6 text-right">
+                <button id="close-help" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="about-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white rounded-xl shadow-lg p-6 max-w-2xl w-full mx-4">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">About TechServe</h2>
+            <div class="prose max-w-none text-gray-700">
+                <p>TechServe is a professional operating system installation service provider based in Kenya, with years of experience helping customers set up their systems with the right OS for their needs.</p>
+                
+                <h3 class="text-xl font-semibold mt-4">Our Services</h3>
+                <ul class="list-disc list-inside">
+                    <li>Windows OS installation (all versions)</li>
+                    <li>Linux distribution installation (Ubuntu, Kali, Parrot, and more)</li>
+                    <li>Dual boot configuration</li>
+                    <li>Driver installation and system optimization</li>
+                    <li>Office suite installation</li>
+                </ul>
+                
+                <h3 class="text-xl font-semibold mt-4">Contact Us</h3>
+                <p>
+                    Email: support@techserve.co.ke<br>
+                    Phone: +254 793 587 167<br>
+                    Location: Meru Nchiru/Mascan, Kenya
+                </p>
+            </div>
+            <div class="mt-6 text-right">
+                <button id="close-about" class="px-4 py-2 bg-blue-600 text-white rounded-lg">Close</button>
+            </div>
+        </div>
+    </div>
+    <script>
+    
+    
+    
+    
+    
+    // TechServe OS Installation Application
+// Main JavaScript file that connects to server API
+
+// API Configuration
+const API_BASE_URL = 'https://8ba9443f8153.ngrok-free.app/api';
+
+// Generate random order number (max 20 chars for database)
+function generateOrderNumber() {
+    const timestamp = Date.now().toString().slice(-6);
+    const random = Math.floor(1000 + Math.random() * 9000).toString();
+    return `TS-${timestamp}${random}`;
+}
+
+// Application state
+const appState = {
+    currentStep: 1,
+    installationType: null,
+    selectedOS: [],
+    selectedVersions: [],
+    customerInfo: {},
+    addOns: {},
+    orderNumber: generateOrderNumber(),
+    pricing: {},
+    osData: [],
+    isLoading: false,
+    authToken: localStorage.getItem('techserve_auth_token') || null
+};
+// The API_BASE_URL is already set to 'http://localhost:5000/api' above.
+// To test if it's working, you can make a simple test API call and log the result:
+
+async function testApiConnection() {
+    try {
+        // Try to fetch a simple endpoint, e.g., /status or /os (replace with a real endpoint if needed)
+        const response = await apiCall('/os');
+        console.log('API connection successful:', response);
+        // Optionally, show a message in the UI
+        // document.body.insertAdjacentHTML('beforeend', '<div style="color:green;">API connection successful!</div>');
+    } catch (error) {
+        console.error('API connection failed:', error);
+        // Optionally, show a message in the UI
+        // document.body.insertAdjacentHTML('beforeend', '<div style="color:red;">API connection failed!</div>');
+    }
+}
+
+// Call the test function when the page loads
+document.addEventListener('DOMContentLoaded', testApiConnection);
+
+
+
+
+// API Helper Functions
+async function apiCall(endpoint, options = {}) {
+    const url = `${API_BASE_URL}${endpoint}`;
+    const defaultOptions = {
+        headers: {
+            'Content-Type': 'application/json',
+            ...(appState.authToken ? { 'x-order-token': appState.authToken } : {})
+        }
+    };
+
+    try {
+        showLoading();
+        const response = await fetch(url, { ...defaultOptions, ...options });
+        
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error || `API request failed with status ${response.status}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        console.error('API Error:', error);
+        throw error;
+    } finally {
+        hideLoading();
+    }
+}
+
+// Loading functions
+function showLoading() {
+    document.getElementById('loading-spinner').classList.remove('hidden');
+}
+
+function hideLoading() {
+    document.getElementById('loading-spinner').classList.add('hidden');
+}
+
+// Initialize the application
+document.addEventListener('DOMContentLoaded', function() {
+    initializeApp();
+    setupEventListeners();
+    updateProgressIndicator();
+    testApiConnection(); // Test API connection
+});
+
+// Initialize the application
+async function initializeApp() {
+    try {
+        document.getElementById('order-number').textContent = appState.orderNumber;
+        
+        document.querySelectorAll('.component').forEach((component, index) => {
+            if (index === 0) {
+                component.classList.remove('hidden');
+            } else {
+                component.classList.add('hidden');
+            }
+        });
+        
+        await Promise.all([
+            loadOSData(),
+            loadPricing()
+        ]);
+        
+        // Submit button is always active
+        
+    } catch (error) {
+        console.error('Failed to initialize application:', error);
+        alert('Failed to load application data. Please refresh the page.');
+    }
+}
+
+// Load OS data from server
+async function loadOSData() {
+    try {
+        const osData = await apiCall('/operating-systems');
+        appState.osData = osData;
+        populateOSOptions(osData);
+    } catch (error) {
+        console.error('Error loading OS data:', error);
+    }
+}
+
+// Load pricing from server
+async function loadPricing() {
+    try {
+        const pricingData = await apiCall('/pricing');
+        appState.pricing = pricingData;
+        updatePricingDisplay();
+    } catch (error) {
+        console.error('Error loading pricing:', error);
+        alert('Failed to load pricing information. Please refresh the page.');
+        throw error; // Don't use fallback pricing - force backend pricing
+    }
+}
+
+// Update pricing display
+function updatePricingDisplay() {
+    document.getElementById('full-installation-price').textContent = `KSh ${appState.pricing.full_installation}`;
+    document.getElementById('dual-boot-price').textContent = `KSh ${appState.pricing.dual_boot_installation}`;
+    document.getElementById('drivers-price').textContent = `+KSh ${appState.pricing.additional_drivers}`;
+    document.getElementById('office-price').textContent = `+KSh ${appState.pricing.office_suite}`;
+    
+    const pricingInfo = document.getElementById('pricing-info');
+    pricingInfo.innerHTML = `
+        <div class="bg-blue-50 p-4 rounded-lg">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Full Installation</h3>
+                <span class="text-blue-600 font-bold">KSh ${appState.pricing.full_installation}</span>
+            </div>
+            <p class="text-sm text-gray-600">Includes installation of a single OS with basic configuration</p>
+        </div>
+        <div class="bg-green-50 p-4 rounded-lg">
+            <div class="flex justify-between items-center mb-2">
+                <h3 class="font-semibold">Dual Boot Installation</h3>
+                <span class="text-green-600 font-bold">KSh ${appState.pricing.dual_boot_installation}</span>
+            </div>
+            <p class="text-sm text-gray-600">Includes installation of two OSes with boot manager configuration</p>
+        </div>
+    `;
+}
+
+// Set up event listeners
+function setupEventListeners() {
+    // Navigation buttons
+    document.getElementById('help-btn').addEventListener('click', () => toggleModal('help-modal'));
+    document.getElementById('terms-btn').addEventListener('click', () => toggleModal('terms-modal'));
+    document.getElementById('about-btn').addEventListener('click', () => toggleModal('about-modal'));
+    document.getElementById('login-btn').addEventListener('click', showLoginView);
+    
+    // Modal close buttons
+    document.getElementById('close-terms').addEventListener('click', () => toggleModal('terms-modal'));
+    document.getElementById('close-help').addEventListener('click', () => toggleModal('help-modal'));
+    document.getElementById('close-about').addEventListener('click', () => toggleModal('about-modal'));
+    
+    // Installation type selection
+    document.querySelectorAll('.install-type').forEach(type => {
+        type.addEventListener('click', () => selectInstallationType(type.dataset.type));
+    });
+    
+    // Back and continue buttons
+    document.querySelectorAll('.back-btn').forEach(btn => {
+        btn.addEventListener('click', goToPreviousStep);
+    });
+    
+    document.querySelectorAll('.continue-btn').forEach(btn => {
+        btn.addEventListener('click', goToNextStep);
+    });
+    
+    // Dual OS selection
+    document.getElementById('dual-os-1').addEventListener('change', validateDualSelection);
+    document.getElementById('dual-os-2').addEventListener('change', validateDualSelection);
+    
+    // Order submission
+    document.getElementById('submit-order-btn').addEventListener('click', submitOrder);
+    
+    // Return home button
+    document.getElementById('return-home-btn').addEventListener('click', resetForm);
+    
+    // Order tracking
+    document.getElementById('track-order-btn').addEventListener('click', trackOrders);
+    
+    // Back buttons
+    document.getElementById('back-to-login').addEventListener('click', showLoginView);
+    document.getElementById('back-to-home-btn').addEventListener('click', showClientView);
+    
+    // Form validation
+    setupFormValidation();
+}
+
+// Populate OS options
+function populateOSOptions(osData) {
+    const osOptionsContainer = document.getElementById('os-options-container');
+    const dualOS1 = document.getElementById('dual-os-1');
+    const dualOS2 = document.getElementById('dual-os-2');
+    
+    osOptionsContainer.innerHTML = '';
+    dualOS1.innerHTML = '<option value="">Select First OS</option>';
+    dualOS2.innerHTML = '<option value="">Select Second OS</option>';
+    
+    osData.forEach(os => {
+        if (!os.versions || os.versions.length === 0) return;
+        
+        const osOption = document.createElement('div');
+        osOption.className = 'os-option border-2 border-gray-200 rounded-lg p-4 text-center cursor-pointer card-hover bg-white hover:bg-blue-50';
+        osOption.dataset.osId = os.id;
+        
+        let icon = 'fas fa-desktop';
+        let colorClass = 'text-blue-600';
+        
+        if (os.name.toLowerCase().includes('windows')) {
+            icon = 'fab fa-windows';
+            colorClass = 'text-blue-600';
+        } else if (os.name.toLowerCase().includes('ubuntu')) {
+            icon = 'fab fa-ubuntu';
+            colorClass = 'text-orange-600';
+        } else if (os.name.toLowerCase().includes('linux')) {
+            icon = 'fab fa-linux';
+            colorClass = 'text-gray-800';
+        }
+        
+        osOption.innerHTML = `
+            <div class="bg-gray-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="${icon} ${colorClass} text-xl"></i>
+            </div>
+            <h3 class="font-semibold text-gray-800">${os.name}</h3>
+            <p class="text-sm text-gray-500">${os.versions.length} versions available</p>
+        `;
+        
+        osOption.addEventListener('click', () => selectSingleOS(os.id));
+        osOptionsContainer.appendChild(osOption);
+        
+        const option1 = document.createElement('option');
+        option1.value = os.id;
+        option1.textContent = os.name;
+        dualOS1.appendChild(option1.cloneNode(true));
+        
+        const option2 = option1.cloneNode(true);
+        dualOS2.appendChild(option2);
+    });
+}
+
+// Select installation type
+function selectInstallationType(type) {
+    const previousState = {
+        installationType: appState.installationType,
+        selectedOS: [...appState.selectedOS],
+        selectedVersions: [...appState.selectedVersions]
+    };
+    
+    if (appState.installationType !== type) {
+        if (appState.selectedOS.length > 0) {
+            const shouldClear = confirm(`Switching installation type will clear your current OS selections. Continue?`);
+            if (!shouldClear) return;
+        }
+        
+        appState.selectedOS = [];
+        appState.selectedVersions = [];
+        
+        document.querySelectorAll('.os-option.selected').forEach(el => el.classList.remove('selected'));
+        document.getElementById('dual-os-1').value = '';
+        document.getElementById('dual-os-2').value = '';
+        clearDualSelectionError();
+    }
+    
+    appState.installationType = type;
+    
+    document.querySelectorAll('.install-type').forEach(el => {
+        if (el.dataset.type === type) {
+            el.classList.add('selected');
+        } else {
+            el.classList.remove('selected');
+        }
+    });
+    
+    if (type === 'full') {
+        document.getElementById('os-selection-full').classList.remove('hidden');
+        document.getElementById('os-selection-dual').classList.add('hidden');
+    } else {
+        document.getElementById('os-selection-full').classList.add('hidden');
+        document.getElementById('os-selection-dual').classList.remove('hidden');
+    }
+    
+    showUndoButton(previousState);
+    updateRealtimeSummary();
+    enableContinueButton();
+}
+
+// Show undo button
+function showUndoButton(previousState) {
+    if (previousState.installationType && previousState.installationType !== appState.installationType) {
+        const undoButton = document.getElementById('undo-selection-btn');
+        if (undoButton) {
+            undoButton.classList.remove('hidden');
+            undoButton.onclick = () => undoSelection(previousState);
+            
+            setTimeout(() => {
+                undoButton.classList.add('hidden');
+            }, 10000);
+        }
+    }
+}
+
+// Undo selection
+function undoSelection(previousState) {
+    appState.installationType = previousState.installationType;
+    appState.selectedOS = [...previousState.selectedOS];
+    appState.selectedVersions = [...previousState.selectedVersions];
+    
+    document.querySelectorAll('.install-type').forEach(el => {
+        if (el.dataset.type === previousState.installationType) {
+            el.classList.add('selected');
+        } else {
+            el.classList.remove('selected');
+        }
+    });
+    
+    if (previousState.installationType === 'full') {
+        document.getElementById('os-selection-full').classList.remove('hidden');
+        document.getElementById('os-selection-dual').classList.add('hidden');
+        
+        if (previousState.selectedOS.length > 0) {
+            document.querySelectorAll('.os-option').forEach(el => {
+                if (el.dataset.osId === previousState.selectedOS[0].toString()) {
+                    el.classList.add('selected');
+                } else {
+                    el.classList.remove('selected');
+                }
+            });
+        }
+    } else {
+        document.getElementById('os-selection-full').classList.add('hidden');
+        document.getElementById('os-selection-dual').classList.remove('hidden');
+        
+        if (previousState.selectedOS.length >= 2) {
+            document.getElementById('dual-os-1').value = previousState.selectedOS[0] || '';
+            document.getElementById('dual-os-2').value = previousState.selectedOS[1] || '';
+        }
+    }
+    
+    document.getElementById('undo-selection-btn').classList.add('hidden');
+    updateRealtimeSummary();
+    
+    if (previousState.selectedOS.length > 0) {
+        enableContinueButton();
+    } else {
+        disableContinueButton();
+    }
+}
+
+// Select single OS
+function selectSingleOS(osId) {
+    appState.selectedOS = [parseInt(osId)];
+    appState.selectedVersions = [];
+    
+    document.querySelectorAll('.os-option').forEach(el => {
+        if (el.dataset.osId === osId.toString()) {
+            el.classList.add('selected');
+        } else {
+            el.classList.remove('selected');
+        }
+    });
+    
+    updateRealtimeSummary();
+    enableContinueButton();
+}
+
+// Validate dual selection
+function validateDualSelection() {
+    const os1 = parseInt(document.getElementById('dual-os-1').value);
+    const os2 = parseInt(document.getElementById('dual-os-2').value);
+    
+    if (os1 && os2 && os1 !== os2) {
+        appState.selectedOS = [os1, os2];
+        appState.selectedVersions = [];
+        enableContinueButton();
+        clearDualSelectionError();
+        updateRealtimeSummary();
+    } else {
+        appState.selectedOS = [];
+        appState.selectedVersions = [];
+        disableContinueButton();
+        updateRealtimeSummary();
+        
+        if (os1 && os2 && os1 === os2) {
+            showDualSelectionError('Please select two different operating systems');
+        } else if (!os1 || !os2) {
+            showDualSelectionError('Please select both operating systems');
+        }
+    }
+}
+
+// Show dual selection error
+function showDualSelectionError(message) {
+    clearDualSelectionError();
+    
+    const errorDiv = document.createElement('div');
+    errorDiv.className = 'dual-selection-error bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mt-2';
+    errorDiv.textContent = message;
+    
+    const dualSelection = document.getElementById('os-selection-dual');
+    dualSelection.appendChild(errorDiv);
+}
+
+// Clear dual selection error
+function clearDualSelectionError() {
+    const existingError = document.querySelector('.dual-selection-error');
+    if (existingError) {
+        existingError.remove();
+    }
+}
+
+// Prepare version selection
+function prepareVersionSelection() {
+    const container = document.getElementById('version-selection-container');
+    container.innerHTML = '';
+    
+    if (appState.installationType === 'full') {
+        const os = appState.osData.find(os => os.id === appState.selectedOS[0]);
+        createVersionSelector(os, 0);
+    } else {
+        const os1 = appState.osData.find(os => os.id === appState.selectedOS[0]);
+        const os2 = appState.osData.find(os => os.id === appState.selectedOS[1]);
+        
+        createVersionSelector(os1, 0);
+        createVersionSelector(os2, 1);
+    }
+}
+
+// Create version selector
+function createVersionSelector(os, index) {
+    const container = document.getElementById('version-selection-container');
+    
+    const selectorDiv = document.createElement('div');
+    selectorDiv.className = 'mb-6';
+    
+    selectorDiv.innerHTML = `
+        <h3 class="text-lg font-semibold text-gray-800 mb-4">Select ${os.name} Version</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="version-options-${index}">
+        </div>
+    `;
+    
+    container.appendChild(selectorDiv);
+    
+    const versionsContainer = document.getElementById(`version-options-${index}`);
+    
+    os.versions.forEach(version => {
+        if (!version.is_active) return;
+        
+        const versionOption = document.createElement('div');
+        versionOption.className = 'version-option border-2 border-gray-200 rounded-lg p-3 cursor-pointer card-hover bg-white hover:bg-blue-50';
+        versionOption.dataset.osIndex = index;
+        versionOption.dataset.versionId = version.id;
+        
+        versionOption.innerHTML = `
+            <div class="flex items-center">
+                <div class="bg-gray-100 w-8 h-8 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-compact-disc text-gray-600"></i>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-800">${version.version}</h4>
+                    <p class="text-sm text-gray-500">${os.name}</p>
+                </div>
+            </div>
+        `;
+        
+        versionOption.addEventListener('click', () => selectVersion(index, version.id));
+        versionsContainer.appendChild(versionOption);
+    });
+}
+
+// Select version
+function selectVersion(osIndex, versionId) {
+    if (!appState.selectedVersions) {
+        appState.selectedVersions = [];
+    }
+    
+    appState.selectedVersions[osIndex] = parseInt(versionId);
+    
+    document.querySelectorAll(`[data-os-index="${osIndex}"]`).forEach(el => {
+        if (el.dataset.versionId === versionId.toString()) {
+            el.classList.add('selected');
+        } else {
+            el.classList.remove('selected');
+        }
+    });
+    
+    updateRealtimeSummary();
+    
+    const expectedVersions = appState.installationType === 'full' ? 1 : 2;
+    const selectedVersions = appState.selectedVersions.filter(v => v != null).length;
+    
+    if (selectedVersions === expectedVersions) {
+        enableContinueButton();
+    } else {
+        disableContinueButton();
+    }
+}
+
+// Go to next step
+function goToNextStep() {
+    if (appState.currentStep === 1) {
+        if (!appState.installationType) {
+            alert('Please select an installation type');
+            return;
+        }
+    } else if (appState.currentStep === 2) {
+        if (appState.selectedOS.length === 0) {
+            alert('Please select operating system(s)');
+            return;
+        }
+        prepareVersionSelection();
+    } else if (appState.currentStep === 3) {
+        const expectedVersions = appState.installationType === 'full' ? 1 : 2;
+        const selectedVersions = appState.selectedVersions.filter(v => v != null).length;
+        if (selectedVersions < expectedVersions) {
+            alert(`Please select ${expectedVersions === 1 ? 'a version' : 'versions for both operating systems'}`);
+            return;
+        }
+    } else if (appState.currentStep === 4 && !validateCustomerForm()) {
+        return;
+    }
+    
+    if (appState.currentStep < 5) {
+        document.getElementById(`component-${appState.currentStep}`).classList.add('hidden');
+        
+        appState.currentStep++;
+        document.getElementById(`component-${appState.currentStep}`).classList.remove('hidden');
+        
+        updateProgressIndicator();
+        
+        if (appState.currentStep === 5) {
+            // Collect customer info before showing summary
+            appState.customerInfo = {
+                name: document.getElementById('customer-name').value.trim(),
+                email: document.getElementById('customer-email').value.trim(),
+                phone: document.getElementById('customer-phone').value.trim(),
+                address: document.getElementById('customer-address').value.trim()
+            };
+            
+            // Collect add-ons
+            appState.addOns = {
+                additionalDrivers: document.getElementById('additional-drivers').checked,
+                officeSuite: document.getElementById('office-suite').checked
+            };
+            
+            updateOrderSummary();
+        } else {
+            disableContinueButton();
+        }
+        if (appState.currentStep === 3) {
+            const expectedVersions = appState.installationType === 'full' ? 1 : 2;
+            const selectedVersions = appState.selectedVersions.filter(v => v != null).length;
+            if (selectedVersions >= expectedVersions) {
+                enableContinueButton();
+            }
+        }
+    }
+}
+
+// Go to previous step
+function goToPreviousStep() {
+    if (appState.currentStep > 1) {
+        document.getElementById(`component-${appState.currentStep}`).classList.add('hidden');
+        
+        appState.currentStep--;
+        document.getElementById(`component-${appState.currentStep}`).classList.remove('hidden');
+        
+        updateProgressIndicator();
+        
+        if (appState.currentStep === 1 && appState.installationType) {
+            enableContinueButton();
+        } else if (appState.currentStep === 2 && appState.selectedOS.length > 0) {
+            enableContinueButton();
+        } else if (appState.currentStep === 3 && appState.selectedVersions.length > 0) {
+            enableContinueButton();
+        } else if (appState.currentStep === 4) {
+            // On step 4, enable continue button if form is valid
+            if (validateCustomerForm()) {
+                enableContinueButton();
+            }
+        }
+    }
+}
+
+// Update progress indicator
+function updateProgressIndicator() {
+    const progressSteps = document.querySelectorAll('.flex.flex-col.items-center');
+    
+    progressSteps.forEach((step, index) =>{
+        const circle = step.querySelector('div:first-child');
+        const label = step.querySelector('div:last-child');
+        
+        if (index < appState.currentStep - 1) {
+            circle.className = 'rounded-full h-10 w-10 flex items-center justify-center bg-green-600 text-white';
+            circle.innerHTML = '<i class="fas fa-check"></i>';
+            label.className = 'mt-2 text-sm font-medium text-green-600';
+        } else if (index === appState.currentStep - 1) {
+            circle.className = 'rounded-full h-10 w-10 flex items-center justify-center bg-blue-600 text-white';
+            circle.textContent = index + 1;
+            label.className = 'mt-2 text-sm font-medium text-blue-600';
+        } else {
+            circle.className = 'rounded-full h-10 w-10 flex items-center justify-center bg-gray-300';
+            circle.textContent = index + 1;
+            label.className = 'mt-2 text-sm font-medium text-gray-500';
+        }
+    });
+    
+    const lines = document.querySelectorAll('.h-1.w-16');
+    lines.forEach((line, index) => {
+        if (index < appState.currentStep - 1) {
+            line.className = 'h-1 w-16 bg-green-600';
+        } else {
+            line.className = 'h-1 w-16 bg-gray-300';
+        }
+    });
+}
+
+// Enable/disable continue button
+function enableContinueButton() {
+    document.querySelectorAll('.continue-btn').forEach(btn => {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+    });
+}
+
+function disableContinueButton() {
+    document.querySelectorAll('.continue-btn').forEach(btn => {
+        if (btn.id !== 'submit-order-btn') { // Don't disable submit button
+            btn.disabled = true;
+            btn.classList.add('opacity-50', 'cursor-not-allowed');
+        }
+    });
+}
+
+function enableSubmitButton() {
+    const submitBtn = document.getElementById('submit-order-btn');
+    if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        submitBtn.innerHTML = 'Submit Request<i class="fas fa-check ml-2"></i>';
+    }
+}
+
+// Form validation setup
+function setupFormValidation() {
+    const inputs = document.querySelectorAll('#component-4 input, #component-4 textarea');
+    
+    inputs.forEach(input => {
+        input.addEventListener('blur', function() {
+            validateField(this);
+        });
+        
+        input.addEventListener('input', function() {
+            clearValidation(this);
+        });
+    });
+}
+
+// Validate individual field
+function validateField(field) {
+    if (field.hasAttribute('required') && !field.value.trim()) {
+        showError(field, 'This field is required');
+        return false;
+    }
+    
+    if (field.type === 'email' && field.value.trim()) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(field.value)) {
+            showError(field, 'Please enter a valid email address');
+            return false;
+        }
+    }
+    
+    if (field.id === 'customer-phone' && field.value.trim()) {
+        const phoneRegex = /^07\d{8}$/;
+        if (!phoneRegex.test(field.value.replace(/[\s-]/g, ''))) {
+            showError(field, 'Phone number must start with 07 and have 10 digits');
+            return false;
+        }
+    }
+    
+    clearValidation(field);
+    return true;
+}
+
+// Show field error
+function showError(field, message) {
+    clearValidation(field);
+    
+    field.classList.add('border-red-500');
+    
+    const error = document.createElement('p');
+    error.className = 'text-red-500 text-xs italic mt-1 field-error';
+    error.textContent = message;
+    
+    field.parentNode.appendChild(error);
+}
+
+// Clear field validation
+function clearValidation(field) {
+    field.classList.remove('border-red-500');
+    
+    const error = field.parentNode.querySelector('.field-error');
+    if (error) {
+        error.remove();
+    }
+}
+
+// Validate entire customer form
+function validateCustomerForm() {
+    const requiredFields = document.querySelectorAll('#component-4 input[required], #component-4 textarea[required]');
+    let isValid = true;
+    
+    requiredFields.forEach(field => {
+        if (!validateField(field)) {
+            isValid = false;
+        }
+    });
+    
+    return isValid;
+}
+
+// Submit order
+async function submitOrder() {
+    const submitBtn = document.getElementById('submit-order-btn');
+    
+    // Validate form
+    if (!validateCustomerForm()) {
+        alert('Please fill in all required fields correctly.');
+        return;
+    }
+    
+    // Validate that we have all required data
+    if (!appState.installationType || !appState.selectedOS.length || !appState.selectedVersions.length) {
+        alert('Missing required order information. Please go back and complete all steps.');
+        return;
+    }
+    
+    // Show loading state
+    submitBtn.innerHTML = 'Submitting...<i class="fas fa-spinner fa-spin ml-2"></i>';
+    
+    appState.customerInfo = {
+        name: document.getElementById('customer-name').value.trim(),
+        email: document.getElementById('customer-email').value.trim(),
+        phone: document.getElementById('customer-phone').value.trim(),
+        address: document.getElementById('customer-address').value.trim()
+    };
+    
+    appState.addOns = {
+        additionalDrivers: document.getElementById('additional-drivers').checked,
+        officeSuite: document.getElementById('office-suite').checked
+    };
+    
+    const orderData = {
+        orderNumber: appState.orderNumber,
+        installationType: appState.installationType,
+        customerName: appState.customerInfo.name,
+        customerEmail: appState.customerInfo.email,
+        customerPhone: appState.customerInfo.phone,
+        customerAddress: appState.customerInfo.address,
+        osSelections: [],
+        addons: []
+    };
+    
+    if (appState.installationType === 'full') {
+        const os = appState.osData.find(os => os.id === appState.selectedOS[0]);
+        const version = os.versions.find(v => v.id === appState.selectedVersions[0]);
+        
+        orderData.osSelections.push({
+            osId: appState.selectedOS[0],
+            versionId: appState.selectedVersions[0],
+            osName: os.name,
+            versionName: version.version
+        });
+    } else {
+        const os1 = appState.osData.find(os => os.id === appState.selectedOS[0]);
+        const version1 = os1.versions.find(v => v.id === appState.selectedVersions[0]);
+        const os2 = appState.osData.find(os => os.id === appState.selectedOS[1]);
+        const version2 = os2.versions.find(v => v.id === appState.selectedVersions[1]);
+        
+        orderData.osSelections.push(
+            {
+                osId: appState.selectedOS[0],
+                versionId: appState.selectedVersions[0],
+                osName: os1.name,
+                versionName: version1.version
+            },
+            {
+                osId: appState.selectedOS[1],
+                versionId: appState.selectedVersions[1],
+                osName: os2.name,
+                versionName: version2.version
+            }
+        );
+    }
+    
+    if (appState.addOns.additionalDrivers) {
+        orderData.addons.push({
+            type: 'additional_drivers',
+            price: appState.pricing.additional_drivers
+        });
+    }
+    
+    if (appState.addOns.officeSuite) {
+        orderData.addons.push({
+            type: 'office_suite',
+            price: appState.pricing.office_suite
+        });
+    }
+    
+    try {
+        const response = await apiCall('/orders', {
+            method: 'POST',
+            body: JSON.stringify(orderData)
+        });
+        
+        // Success - show success message and reset form
+        alert('Order submitted successfully! Your order number is: ' + appState.orderNumber);
+        resetForm();
+    } catch (error) {
+        console.error('Error submitting order:', error);
+        
+        // Restore button text on error
+        submitBtn.innerHTML = 'Submit Request<i class="fas fa-check ml-2"></i>';
+        
+        alert('Failed to submit your order. Please try again. Error: ' + (error.message || 'Unknown error'));
+    }
+}
+
+// Update real-time summary for data integrity
+function updateRealtimeSummary() {
+    const summaryElements = document.querySelectorAll('.live-summary');
+    if (summaryElements.length > 0) {
+        summaryElements.forEach(element => {
+            let summaryText = 'No selections made';
+            
+            if (appState.installationType) {
+                summaryText = `${appState.installationType === 'full' ? 'Full Installation' : 'Dual Boot Installation'}`;
+                
+                if (appState.selectedOS.length > 0) {
+                    try {
+                        if (appState.installationType === 'full') {
+                            const os = appState.osData.find(os => os.id === appState.selectedOS[0]);
+                            const version = os && appState.selectedVersions[0] ? 
+                                os.versions.find(v => v.id === appState.selectedVersions[0]) : null;
+                            
+                            if (os && version) {
+                                summaryText += ` - ${os.name} (${version.version})`;
+                            } else if (os) {
+                                summaryText += ` - ${os.name} (version pending)`;
+                            }
+                        } else {
+                            const os1 = appState.osData.find(os => os.id === appState.selectedOS[0]);
+                            const os2 = appState.osData.find(os => os.id === appState.selectedOS[1]);
+                            
+                            let osText = '';
+                            if (os1) osText += os1.name;
+                            if (os2) osText += (osText ? ' + ' : '') + os2.name;
+                            
+                            if (osText) {
+                                summaryText += ` - ${osText}`;
+                            }
+                        }
+                    } catch (error) {
+                        console.error('Error updating real-time summary:', error);
+                    }
+                }
+            }
+            
+            element.textContent = summaryText;
+        });
+    }
+}
+
+// Update order summary
+function updateOrderSummary() {
+    if (!appState.installationType || !appState.selectedOS.length || !appState.osData.length) {
+        console.error('Missing required data for order summary');
+        document.getElementById('summary-os').textContent = 'Error: Missing order data';
+        document.getElementById('summary-type').textContent = 'Error: Missing data';
+        return;
+    }
+    
+    document.getElementById('summary-order-number').textContent = appState.orderNumber;
+    document.getElementById('summary-type').textContent = 
+        appState.installationType === 'full' ? 'Full Installation' : 'Dual Boot Installation';
+    
+    let osText = 'Not specified';
+    try {
+        if (appState.installationType === 'full') {
+            const os = appState.osData.find(os => os.id === appState.selectedOS[0]);
+            const version = os ? os.versions.find(v => v.id === appState.selectedVersions[0]) : null;
+            if (os && version) {
+                osText = `${os.name} (${version.version})`;
+            } else if (os) {
+                osText = `${os.name} (Version not selected)`;
+            }
+        } else if (appState.installationType === 'dual') {
+            const os1 = appState.osData.find(os => os.id === appState.selectedOS[0]);
+            const version1 = os1 ? os1.versions.find(v => v.id === appState.selectedVersions[0]) : null;
+            const os2 = appState.osData.find(os => os.id === appState.selectedOS[1]);
+            const version2 = os2 ? os2.versions.find(v => v.id === appState.selectedVersions[1]) : null;
+            
+            let part1 = 'First OS not selected';
+            let part2 = 'Second OS not selected';
+            
+            if (os1 && version1) {
+                part1 = `${os1.name} (${version1.version})`;
+            } else if (os1) {
+                part1 = `${os1.name} (Version not selected)`;
+            }
+            
+            if (os2 && version2) {
+                part2 = `${os2.name} (${version2.version})`;
+            } else if (os2) {
+                part2 = `${os2.name} (Version not selected)`;
+            }
+            
+            osText = `${part1} + ${part2}`;
+        }
+    } catch (error) {
+        console.error('Error building OS summary:', error);
+        osText = 'Error loading OS information';
+    }
+    
+    document.getElementById('summary-os').textContent = osText;
+    
+    let basePrice = appState.installationType === 'full' 
+        ? appState.pricing.full_installation 
+        : appState.pricing.dual_boot_installation;
+    let totalPrice = basePrice;
+    
+    document.getElementById('summary-base-price').textContent = `KSh ${basePrice}`;
+    
+    const addonsContainer = document.getElementById('summary-addons');
+    addonsContainer.innerHTML = '';
+    
+    if (appState.addOns.additionalDrivers) {
+        totalPrice += appState.pricing.additional_drivers;
+        addonsContainer.innerHTML += `<div class="text-gray-700"><span class="font-medium">Additional Drivers:</span> +KSh ${appState.pricing.additional_drivers}</div>`;
+    }
+    
+    if (appState.addOns.officeSuite) {
+        totalPrice += appState.pricing.office_suite;
+        addonsContainer.innerHTML += `<div class="text-gray-700"><span class="font-medium">Office Suite:</span> +KSh ${appState.pricing.office_suite}</div>`;
+    }
+    
+    document.getElementById('summary-total-price').textContent = `KSh ${totalPrice}`;
+    
+    document.getElementById('summary-customer').innerHTML = `
+        <div>${appState.customerInfo.name}</div>
+        <div>${appState.customerInfo.email}</div>
+        <div>${appState.customerInfo.phone}</div>
+        <div>${appState.customerInfo.address}</div>
+    `;
+}
+
+// Reset form to initial state
+function resetForm() {
+    appState.currentStep = 1;
+    appState.installationType = null;
+    appState.selectedOS = [];
+    appState.selectedVersions = [];
+    appState.customerInfo = {};
+    appState.addOns = {};
+    appState.orderNumber = generateOrderNumber();
+    
+    document.getElementById('order-number').textContent = appState.orderNumber;
+    
+    document.getElementById('customer-name').value = '';
+    document.getElementById('customer-email').value = '';
+    document.getElementById('customer-phone').value = '';
+    document.getElementById('customer-address').value = '';
+    document.getElementById('additional-drivers').checked = false;
+    document.getElementById('office-suite').checked = false;
+    
+    document.querySelectorAll('.selected').forEach(el => el.classList.remove('selected'));
+    document.getElementById('dual-os-1').value = '';
+    document.getElementById('dual-os-2').value = '';
+    
+    document.querySelectorAll('.component').forEach((component, index) => {
+        if (index === 0) {
+            component.classList.remove('hidden');
+        } else {
+            component.classList.add('hidden');
+        }
+    });
+    
+    updateProgressIndicator();
+    disableContinueButton();
+    showClientView();
+}
+
+// View management
+function showClientView() {
+    document.getElementById('client-view').classList.remove('hidden');
+    document.getElementById('login-view').classList.add('hidden');
+    document.getElementById('order-status-view').classList.add('hidden');
+}
+
+function showLoginView() {
+    document.getElementById('client-view').classList.add('hidden');
+    document.getElementById('login-view').classList.remove('hidden');
+    document.getElementById('order-status-view').classList.add('hidden');
+}
+
+// Track orders
+async function trackOrders() {
+    const email = document.getElementById('login-email').value.trim();
+    const phone = document.getElementById('login-phone').value.trim();
+    
+    if (!email || !phone) {
+        alert('Please fill in both email and phone number');
+        return;
+    }
+    
+    const phoneRegex = /^07\d{8}$/;
+    if (!phoneRegex.test(phone.replace(/[\s-]/g, ''))) {
+        alert('Please enter a valid phone number (format: 0793587167)');
+        return;
+    }
+    
+    try {
+        // First get an authentication token
+        const authResponse = await fetch(`${API_BASE_URL}/auth/order-token`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, phone })
+        });
+        
+        if (!authResponse.ok) {
+            const errorData = await authResponse.json().catch(() => ({}));
+            throw new Error(errorData.error || 'Authentication failed');
+        }
+        
+        const { token } = await authResponse.json();
+        
+        // Store the token for future requests
+        appState.authToken = token;
+        localStorage.setItem('techserve_auth_token', token);
+        
+        // Now fetch orders with the token
+        const orders = await apiCall('/orders/find', { method: 'POST' });
+        
+        displayOrders(orders);
+        
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('order-status-view').classList.remove('hidden');
+    } catch (error) {
+        console.error('Error tracking orders:', error);
+        alert(error.message || 'No orders found with the provided information.');
+    }
+}
+
+// Display orders
+function displayOrders(orders) {
+    const container = document.getElementById('orders-container');
+    
+    if (!orders || orders.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center">No orders found.</p>';
+        return;
+    }
+    
+    container.innerHTML = '';
+    
+    orders.forEach(order => {
+        const orderDiv = document.createElement('div');
+        orderDiv.className = 'bg-gray-50 p-4 rounded-lg mb-4';
+        
+        const statusClass = getStatusClass(order.status);
+        const progressWidth = getProgressWidth(order.status);
+        
+        orderDiv.innerHTML = `
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold text-lg">Order #${order.order_number}</h3>
+                <span class="px-3 py-1 rounded-full text-xs ${statusClass}">${order.status.toUpperCase()}</span>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div>
+                    <p class="text-gray-600"><strong>Type:</strong> ${order.installation_type === 'full' ? 'Full Installation' : 'Dual Boot'}</p>
+                    <p class="text-gray-600"><strong>Date:</strong> ${new Date(order.created_at).toLocaleDateString()}</p>
+                </div>
+                <div>
+                    <p class="text-gray-600"><strong>OS:</strong> ${getOSText(order)}</p>
+                    <p class="text-gray-600"><strong>Updated:</strong> ${new Date(order.updated_at).toLocaleDateString()}</p>
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <div class="flex justify-between text-sm text-gray-600 mb-1">
+                    <span>Progress</span>
+                    <span>${Math.round(progressWidth)}%</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="h-2 rounded-full transition-all duration-300 ${getProgressColor(order.status)}" style="width: ${progressWidth}%"></div>
+                </div>
+            </div>
+        `;
+        
+        container.appendChild(orderDiv);
+    });
+}
+
+// Helper function to get OS text for order display
+function getOSText(order) {
+    if (!order.os_selections || order.os_selections.length === 0) {
+        return 'Not specified';
+    }
+    
+    return order.os_selections.map(sel => sel.version_name || sel.os_name).join(' + ');
+}
+
+// Get status styling class
+function getStatusClass(status) {
+    switch (status.toLowerCase()) {
+        case 'pending':
+            return 'order-status-pending';
+        case 'in_progress':
+            return 'order-status-progress';
+        case 'completed':
+            return 'order-status-completed';
+        case 'rejected':
+            return 'order-status-rejected';
+        default:
+            return 'order-status-pending';
+    }
+}
+
+// Get progress width based on status
+function getProgressWidth(status) {
+    switch (status.toLowerCase()) {
+        case 'pending':
+            return 25;
+        case 'in_progress':
+            return 60;
+        case 'completed':
+            return 100;
+        case 'rejected':
+            return 100;
+        default:
+            return 25;
+    }
+}
+
+// Get progress bar color
+function getProgressColor(status) {
+    switch (status.toLowerCase()) {
+        case 'pending':
+            return 'bg-yellow-500';
+        case 'in_progress':
+            return 'bg-blue-500';
+        case 'completed':
+            return 'bg-green-500';
+        case 'rejected':
+            return 'bg-red-500';
+        default:
+            return 'bg-gray-500';
+    }
+}
+
+// Toggle modal visibility
+function toggleModal(modalId) {
+    const modal = document.getElementById(modalId);
+    modal.classList.toggle('hidden');
+}
+
+// Error handling
+window.addEventListener('error', function(event) {
+    console.error('JavaScript Error:', event.error);
+});
+
+window.addEventListener('unhandledrejection', function(event) {
+    console.error('Unhandled Promise Rejection:', event.reason);
+});
+
+    
+    
+    </script>
+</body>
+</html>
